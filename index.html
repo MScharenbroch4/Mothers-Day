@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother's Day 💐</title>
+  <meta name="description" content="A heartfelt Mother's Day surprise — choose a special keto dessert made with love." />
+
+  <!-- ═══════════════════════════════════════════
+       FONTS — Elegant cursive + clean body text
+  ═══════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-bg:        #FFF7F3;
+      --color-bg-alt:    #FFF0EA;
+      --color-surface:   #FFFFFF;
+      --color-pink:      #E8A0BF;
+      --color-pink-deep: #D4789C;
+      --color-rose:      #C97B8B;
+      --color-cream:     #FDF5E6;
+      --color-beige:     #F5E6D3;
+      --color-blush:     #FADADD;
+      --color-gold:      #D4A574;
+      --color-text:      #4A3728;
+      --color-text-soft: #7A6B5D;
+      --color-text-light:#9E8E7E;
+      --font-display:    'Great Vibes', cursive;
+      --font-heading:    'Playfair Display', Georgia, serif;
+      --font-body:       'Inter', -apple-system, sans-serif;
+      --radius-sm:       12px;
+      --radius-md:       20px;
+      --radius-lg:       28px;
+      --shadow-soft:     0 4px 24px rgba(200, 150, 130, 0.12);
+      --shadow-card:     0 8px 32px rgba(200, 150, 130, 0.15);
+      --shadow-hover:    0 12px 48px rgba(200, 150, 130, 0.22);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════════
+       DECORATIVE BACKGROUND — floating petals
+    ═══════════════════════════════════════════ */
+    .bg-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--color-blush);
+      border-radius: 50% 0 50% 50%;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0%   { opacity: 0; transform: translateY(-40px) rotate(0deg) scale(0.6); }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(100vh) rotate(360deg) scale(0.3); }
+    }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT WRAPPER
+    ═══════════════════════════════════════════ */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════ */
+    .hero {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .hero-emoji {
+      font-size: 64px;
+      display: block;
+      margin-bottom: 12px;
+      animation: gentlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 12vw, 80px);
+      color: var(--color-pink-deep);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease-out 0.3s forwards;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(14px, 3.5vw, 18px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-rose);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease-out 0.6s forwards;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-pink), transparent);
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: fadeIn 1s ease-out 0.8s forwards;
+    }
+
+    .hero-message {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 3.8vw, 17px);
+      font-weight: 300;
+      color: var(--color-text-soft);
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease-out 1s forwards;
+    }
+
+    .hero-message strong {
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION HEADER
+    ═══════════════════════════════════════════ */
+    .section-header {
+      text-align: center;
+      padding: 48px 0 32px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(24px, 6vw, 32px);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--color-text-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* ═══════════════════════════════════════════
+       DESSERT CARDS
+    ═══════════════════════════════════════════ -->
+    ═══════════════════════════════════════════ */
+    .dessert-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 32px;
+    }
+
+    .dessert-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.4s ease;
+      cursor: pointer;
+      /* animation — handled by JS IntersectionObserver */
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .dessert-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out,
+                  box-shadow 0.4s ease;
+    }
+
+    .dessert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .dessert-card:active {
+      transform: scale(0.98);
+    }
+
+    /* Image area */
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--color-beige);
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .dessert-card:hover .card-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    /* Calorie badge */
+    .calorie-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-pink-deep);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 22px 24px 26px;
+    }
+
+    .card-name {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--color-text-soft);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-surface);
+      background: linear-gradient(135deg, var(--color-pink), var(--color-pink-deep));
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 16px rgba(212, 120, 156, 0.3);
+    }
+
+    .card-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212, 120, 156, 0.4);
+    }
+
+    .card-link svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* ═══════════════════════════════════════════
+       "OR REQUEST ANYTHING" SECTION
+    ═══════════════════════════════════════════ */
+    .custom-request {
+      text-align: center;
+      padding: 24px 0 20px;
+    }
+
+    .custom-request p {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--color-text-soft);
+      line-height: 1.7;
+    }
+
+    .custom-request .emphasis {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--color-pink-deep);
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      text-align: center;
+      padding: 40px 0 60px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .footer.visible {
+      opacity: 1;
+    }
+
+    .footer-heart {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 12px;
+      animation: heartBeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.15); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.1); }
+      60%      { transform: scale(1); }
+    }
+
+    .footer-text {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--color-pink-deep);
+    }
+
+    .footer-sub {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--color-text-light);
+      margin-top: 8px;
+    }
+
+    /* ═══════════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════════ */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE TWEAKS
+    ═══════════════════════════════════════════ */
+    @media (min-width: 500px) {
+      .card-body {
+        padding: 26px 30px 30px;
+      }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .petal { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       FALLING PETALS — decorative background
+  ═══════════════════════════════════════════ -->
+  <div class="bg-petals" id="petals" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+
+    <!-- ═══════════════════════════════════════════
+         HERO — Main greeting
+    ═══════════════════════════════════════════ -->
+    <header class="hero" id="hero">
+      <span class="hero-emoji" role="img" aria-label="bouquet">💐</span>
+      <h1 class="hero-title">Happy Mother's Day!</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-message">
+        Thank you for everything you do. Please choose something from the following or request anything:
+      </p>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         DESSERT MENU — Keto treats
+    ═══════════════════════════════════════════ -->
+    <section class="section-header" aria-labelledby="menu-title">
+      <h2 class="section-title" id="menu-title">Keto Dessert Menu 🍰</h2>
+
+    </section>
+
+    <div class="dessert-grid" id="dessert-grid">
+
+      <!-- Card 1 — Keto Blondies -->
+      <article class="dessert-card" id="card-blondies">
+        <div class="card-img-wrapper">
+          <img src="keto_blondies.png"
+               alt="Golden keto blondies with a crackly top on a white plate"
+               loading="lazy" />
+          <span class="calorie-badge">~120 cal / serving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Keto Blondies</h3>
+          <a class="card-link" href="https://thebigmansworld.com/wprm_print/keto-blondies" target="_blank" rel="noopener">
+            View Recipe
+            <svg viewBox="0 0 20 20"><path d="M11 3a1 1 0 1 0 0 2h2.586l-6.293 6.293a1 1 0 1 0 1.414 1.414L15 6.414V9a1 1 0 1 0 2 0V4a1 1 0 0 0-1-1h-5z"/><path d="M5 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3a1 1 0 1 0-2 0v3H5V7h3a1 1 0 0 0 0-2H5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 — Keto Cheesecake -->
+      <article class="dessert-card" id="card-cheesecake">
+        <div class="card-img-wrapper">
+          <img src="keto_cheesecake.png"
+               alt="Creamy keto cheesecake with a golden almond flour crust topped with berries"
+               loading="lazy" />
+          <span class="calorie-badge">~210 cal / serving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Keto Cheesecake</h3>
+          <a class="card-link" href="https://thebigmansworld.com/wprm_print/keto-cheesecake" target="_blank" rel="noopener">
+            View Recipe
+            <svg viewBox="0 0 20 20"><path d="M11 3a1 1 0 1 0 0 2h2.586l-6.293 6.293a1 1 0 1 0 1.414 1.414L15 6.414V9a1 1 0 1 0 2 0V4a1 1 0 0 0-1-1h-5z"/><path d="M5 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3a1 1 0 1 0-2 0v3H5V7h3a1 1 0 0 0 0-2H5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 — Keto Lemon Bars -->
+      <article class="dessert-card" id="card-lemon">
+        <div class="card-img-wrapper">
+          <img src="keto_lemon_bars.png"
+               alt="Bright keto lemon bars dusted with powdered sweetener on a white plate"
+               loading="lazy" />
+          <span class="calorie-badge">~95 cal / serving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Keto Lemon Bars</h3>
+          <a class="card-link" href="https://kirbiecravings.com/wprm_print/4-ingredient-keto-lemon-bars/" target="_blank" rel="noopener">
+            View Recipe
+            <svg viewBox="0 0 20 20"><path d="M11 3a1 1 0 1 0 0 2h2.586l-6.293 6.293a1 1 0 1 0 1.414 1.414L15 6.414V9a1 1 0 1 0 2 0V4a1 1 0 0 0-1-1h-5z"/><path d="M5 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3a1 1 0 1 0-2 0v3H5V7h3a1 1 0 0 0 0-2H5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 4 — Keto Almond Brittle -->
+      <article class="dessert-card" id="card-brittle">
+        <div class="card-img-wrapper">
+          <img src="keto_almond_brittle.png"
+               alt="Golden keto almond brittle shards showing toasted almonds"
+               loading="lazy" />
+          <span class="calorie-badge">~140 cal / serving</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Keto Almond Brittle</h3>
+          <a class="card-link" href="https://www.delish.com/cooking/recipe-ideas/a39587632/keto-almond-brittle-recipe/" target="_blank" rel="noopener">
+            View Recipe
+            <svg viewBox="0 0 20 20"><path d="M11 3a1 1 0 1 0 0 2h2.586l-6.293 6.293a1 1 0 1 0 1.414 1.414L15 6.414V9a1 1 0 1 0 2 0V4a1 1 0 0 0-1-1h-5z"/><path d="M5 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3a1 1 0 1 0-2 0v3H5V7h3a1 1 0 0 0 0-2H5z"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CUSTOM REQUEST NOTE
+    ═══════════════════════════════════════════ -->
+    <div class="custom-request">
+      <p>
+        Don't see what you want? I'll make whatever you'd like mother
+      </p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="footer" id="footer">
+      <span class="footer-heart" role="img" aria-label="heart">❤️</span>
+
+      <p class="footer-sub">Happy Mother's Day 2026</p>
+    </footer>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT — Animations & interactions
+  ═══════════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ───────────────────────────────
+         1. FALLING PETALS
+      ─────────────────────────────── */
+      const petalsContainer = document.getElementById('petals');
+      const PETAL_COUNT = 20;
+      const PETAL_COLORS = [
+        '#FADADD', '#F8C8D8', '#F5B7C5', '#FAE0D4',
+        '#F9D5C7', '#F2D1D1', '#E8C5C5'
+      ];
+
+      for (let i = 0; i < PETAL_COUNT; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const size = 10 + Math.random() * 16;
+        petal.style.width = size + 'px';
+        petal.style.height = size + 'px';
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.background = PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)];
+        petal.style.animationDuration = (8 + Math.random() * 12) + 's';
+        petal.style.animationDelay = (Math.random() * 15) + 's';
+        petal.style.opacity = '0';
+        petalsContainer.appendChild(petal);
+      }
+
+      /* ───────────────────────────────
+         2. SCROLL-TRIGGERED CARD ANIMATIONS
+         Uses IntersectionObserver for
+         performant fade-in on scroll
+      ─────────────────────────────── */
+      const cards = document.querySelectorAll('.dessert-card');
+      const footer = document.getElementById('footer');
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      cards.forEach(function (card, index) {
+        // Stagger the animation slightly per card
+        card.style.transitionDelay = (index * 0.1) + 's';
+        observer.observe(card);
+      });
+
+      // Footer fade-in
+      const footerObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            footerObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      footerObserver.observe(footer);
+
+      /* ───────────────────────────────
+         3. SMOOTH LINK HANDLING
+         Prevents jarring full-page
+         navigations on mobile
+      ─────────────────────────────── */
+      document.querySelectorAll('.card-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          // Let browser handle the external link naturally
+          // but add a subtle scale feedback on touch
+          link.style.transform = 'scale(0.96)';
+          setTimeout(function () {
+            link.style.transform = '';
+          }, 200);
+        });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
